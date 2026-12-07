@@ -1,0 +1,10 @@
+# QC lan 1 (truoc khi sua)
+# Tao boi lead/lead_tool.py qc-nhap. Day la SO NHAP: doi chieu voi qc/review_log.csv roi sua tay.
+# confirmed_errors = dong review_log co status confirmed hoac fixed (state tinh theo so frame).
+layers:
+  - {name: A_state_frames, sample_n: 1440, confirmed_errors: 0}
+  - {name: A_landmark_points, sample_n: 600, confirmed_errors: 2}   # MANUAL-c1r-visibility-reason (fixed)
+  - {name: B_events, sample_n: 5, confirmed_errors: 0, critical_unresolved: 0}
+permission_ok: true       # clips.csv co license_id + permission_ref cho moi clip
+reference_ok: false        # dat false neu Long + Phuc CHUA phan xu xong bat dong c1
+review_complete: false     # dat false neu con flag chua xem trong review_log

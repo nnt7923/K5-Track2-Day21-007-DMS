@@ -1,0 +1,11 @@
+# QC sau khi sua
+# Tao boi lead/lead_tool.py qc-nhap. Day la SO NHAP: doi chieu voi qc/review_log.csv roi sua tay.
+# confirmed_errors = dong confirmed chua sua + flag error trong reports/after khong phai false_positive.
+# reports/after con 0 flag error tinh vao day - review xong thi sua lai so nay.
+layers:
+  - {name: A_state_frames, sample_n: 1440, confirmed_errors: 0}
+  - {name: A_landmark_points, sample_n: 600, confirmed_errors: 0}
+  - {name: B_events, sample_n: 5, confirmed_errors: 0, critical_unresolved: 0}
+permission_ok: true       # clips.csv co license_id + permission_ref cho moi clip
+reference_ok: true         # dat false neu Long + Phuc CHUA phan xu xong bat dong c1
+review_complete: true     # dat false neu con flag chua xem trong review_log

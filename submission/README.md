@@ -6,10 +6,10 @@ Nhóm 5 người: Trường (lead), Long, Phú, Hiếu, Phúc. Gói đề `day21
 
 | Thành phần | Phiên bản |
 |---|---|
-| CVAT | CVAT Community 2.75.0 <!-- TODO: kiểm lại ở CVAT → About trên máy từng người --> |
+| CVAT | CVAT Community, mỗi người chạy trên máy mình: Hiếu 2.74.1; Long TODO; Phú TODO; Phúc TODO (bản đề đã thử nghiệm: 2.75.0) |
 | Toolkit | dms_lab 1.1.0 |
 | Guideline | dms-lab-v1.1 (schema lab v1.1, 50 điểm / 7 cụm theo Bài 3) |
-| Python | 3.11 <!-- TODO: python --version --> |
+| Python | 3.11 |
 
 ## Lệnh chạy lại
 
@@ -56,18 +56,18 @@ ZIP export đã được làm sạch trước khi `normalize`: xoá tên tài kh
 | `qc/review_log.csv` | quyết định review từng flag, có bằng chứng |
 | `qc/agreement.json` | `compare --intersect` giữa Long (c1) và Phúc (c1-r2) |
 | `qc/qc_input_before.yaml`, `qc/qc_input_after.yaml`, `qc/qc_summary.json` | số lỗi đã xác nhận theo tầng và quyết định trước/sau |
-| `qc/qc_form.csv` | phiếu QC A1–A8, B1–B7 |
+| `qc/qc_form.csv` | phiếu QC A1–A8, B1–B7 (54 dòng) |
 | `report.md` | báo cáo ca khó, số liệu, phân xử, hạn chế |
 
 ## Đóng góp
 
 | Thành viên | Vai trò | Đóng góp |
 |---|---|---|
-| Trường | Lead · Data engineer / QC | Phân công; gom và làm sạch ZIP; chạy normalize/check/compare; lập qc_input và phiếu QC; gom bài nộp. <!-- TODO --> |
-| Long | Annotator A | Gán state c1 và 4 ảnh landmark c1 (gồm ảnh LaPa quay nghiêng); sửa flag c1; phân xử bất đồng c1 cùng Phúc. <!-- TODO --> |
-| Phú | Annotator B · Reviewer | Gán state c2 và 4 ảnh landmark c2 (LaPa bị che); review N flag trong review_log.csv. <!-- TODO: điền N --> |
-| Hiếu | Annotator C · Report | Gán state c3 và 4 ảnh landmark c3 (LaPa há miệng); viết report.md. <!-- TODO --> |
-| Phúc | Annotator độc lập · Adjudicator | Gán độc lập c1 và 3 ảnh tổng hợp; phân xử bất đồng c1 cùng Long. <!-- TODO --> |
+| Trường | Lead · Data engineer / QC | Phân công; gom và làm sạch ZIP; chạy normalize/check/compare; lập qc_input và phiếu QC; gom bài nộp. |
+| Long | Annotator A | Gán state c1 và 4 ảnh landmark c1 (gồm ảnh LaPa quay nghiêng); sửa flag c1; phân xử bất đồng c1 cùng Phúc. |
+| Phú | Annotator B · Reviewer | Gán state c2 và 4 ảnh landmark c2 (LaPa bị che); review 6 flag trong review_log.csv. |
+| Hiếu | Annotator C · Report | Gán state c3 và 4 ảnh landmark c3 (LaPa há miệng); viết report.md. |
+| Phúc | Annotator độc lập · Adjudicator | Gán độc lập c1 và 3 ảnh tổng hợp; phân xử bất đồng c1 cùng Long. |
 
 Dữ liệu: video và 9 ảnh là tổng hợp (`CC0-synthetic`, `perm-synth-0001`); 3 ảnh thật từ LaPa (phi thương mại, giảng dạy,
 `lapa-licence-teaching`). Bài nộp không kèm ảnh hay video.
