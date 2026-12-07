@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phân công Day 21 · DMS — Nhóm Trường</title>
+<style>
+  :root{
+    --bg:#f6f5f1; --card:#fff; --ink:#1d1d1b; --muted:#6b6a65; --line:#e3e1da;
+    --accent:#1f5f8b; --ok:#2e7d4f; --warn:#b06d00; --bad:#b3261e;
+    --c-truong:#1f5f8b; --c-long:#2e7d4f; --c-phu:#8a4fb5; --c-hieu:#c0562a; --c-phuc:#a07a00;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:#1d1d1b;color:#fff;padding:28px 32px}
+  header h1{margin:0 0 4px;font-size:26px}
+  header p{margin:0;color:#cfcdc6}
+  .deadline{display:inline-block;margin-top:12px;background:var(--bad);color:#fff;padding:4px 12px;border-radius:999px;font-weight:600;font-size:14px}
+  main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
+  h2{font-size:20px;margin:36px 0 12px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;border-top:5px solid var(--c)}
+  .card h3{margin:0;font-size:18px}
+  .role{color:var(--c);font-weight:600;font-size:14px;margin:2px 0 10px}
+  .card ul{margin:0;padding-left:18px;font-size:14px}
+  .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:#f0eee8;margin:2px 2px 0 0}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#f0eee8;font-weight:600}
+  .who{font-weight:600;color:var(--c);white-space:nowrap}
+  code{font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;background:#f0eee8;padding:1px 5px;border-radius:4px}
+  pre{background:#1d1d1b;color:#eae8e1;padding:12px 14px;border-radius:8px;overflow:auto;font-size:12.5px;margin:8px 0 0}
+  pre code{background:none;padding:0;color:inherit}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .tabs button{border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:600;color:var(--ink)}
+  .tabs button.active{background:var(--c);border-color:var(--c);color:#fff}
+  .panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+  .panel.active{display:block}
+  .step{border-left:3px solid var(--line);padding:4px 0 10px 14px;margin-left:4px}
+  .step label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-weight:600}
+  .step input{margin-top:4px;transform:scale(1.15)}
+  .step.done label{color:var(--muted);text-decoration:line-through}
+  .step .detail{font-size:14px;color:#3a3935;margin:4px 0 0 26px}
+  .progress{height:8px;background:#ebe9e2;border-radius:999px;overflow:hidden;margin:4px 0 14px}
+  .progress div{height:100%;background:var(--c);width:0;transition:width .2s}
+  .note{background:#fff7e6;border:1px solid #f0d9a8;border-radius:8px;padding:12px 14px;font-size:14px}
+  .rules li{margin-bottom:4px}
+  .timeline td:first-child{white-space:nowrap;font-weight:600}
+  footer{color:var(--muted);font-size:13px;text-align:center;margin-top:40px}
+  @media print{.tabs{display:none}.panel{display:block;page-break-inside:avoid;margin-bottom:12px}header{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Phân công Day 21 · DMS Annotation &amp; Quality Lab</h1>
+  <p>Nhóm g03 · 5 người · Lead: Trường · <code style="background:#333;color:#fff">driver_id = drv-g03</code> · Repo: fork <code style="background:#333;color:#fff">K5-…-Track2-DAY21-&lt;TenNhom&gt;-DMS</code></p>
+  <span class="deadline">Hạn nộp: 23:59 hôm nay (giờ VN) · tag <code style="background:transparent;color:#fff">day21-submission</code></span>
+</header>
+
+<main>
+
+<h2>1. Ai làm gì</h2>
+<div class="grid">
+  <div class="card" style="--c:var(--c-truong)">
+    <h3>Trường</h3>
+    <div class="role">Lead · Data engineer / QC</div>
+    <ul>
+      <li>Đổi tên fork, mời cả nhóm, phát gói đề</li>
+      <li>Gom ZIP bằng <code>lead/lead_tool.py</code>, chạy <code>normalize</code> / <code>check</code> / <code>compare</code></li>
+      <li>Viết <code>qc_input_*.yaml</code>, chạy <code>qc</code>, điền phiếu QC</li>
+      <li>Gom <code>submission/</code>, commit, gắn tag, nộp LMS</li>
+    </ul>
+    <span class="tag">không gán nhãn</span><span class="tag">giữ tiến độ</span>
+  </div>
+  <div class="card" style="--c:var(--c-long)">
+    <h3>Long</h3>
+    <div class="role">Annotator A · clip c1</div>
+    <ul>
+      <li>Gán state video c1 + 4 ảnh landmark c1 (3 tổng hợp + 1 LaPa nghiêng)</li>
+      <li>Sửa các flag thuộc c1</li>
+      <li>Bản c1 của Long là <b>ref</b> khi đo đồng thuận</li>
+    </ul>
+  </div>
+  <div class="card" style="--c:var(--c-phu)">
+    <h3>Phú</h3>
+    <div class="role">Annotator B · clip c2 + Reviewer</div>
+    <ul>
+      <li>Gán state video c2 + 4 ảnh landmark c2 (LaPa bị che)</li>
+      <li>Xem từng flag trong <code>report.html</code>, ghi <code>qc/review_log.csv</code></li>
+      <li>Chuyển flag cho người sở hữu clip</li>
+    </ul>
+  </div>
+  <div class="card" style="--c:var(--c-hieu)">
+    <h3>Hiếu</h3>
+    <div class="role">Annotator C · clip c3 + Report</div>
+    <ul>
+      <li>Gán state video c3 + 4 ảnh landmark c3 (LaPa há miệng)</li>
+      <li>Viết <code>submission/report.md</code> và <code>submission/README.md</code></li>
+      <li>Ghi chép ca khó trong lúc gán</li>
+    </ul>
+  </div>
+  <div class="card" style="--c:var(--c-phuc)">
+    <h3>Phúc</h3>
+    <div class="role">Annotator độc lập c1-r2 + Adjudicator</div>
+    <ul>
+      <li>Gán lại c1 + 3 ảnh tổng hợp, <b>không xem</b> bản của Long</li>
+      <li>Sau khi có <code>agreement.json</code>: phân xử bất đồng c1 cùng Long</li>
+      <li>Ghi kết quả phân xử cho Hiếu đưa vào báo cáo</li>
+    </ul>
+  </div>
+</div>
+
+<h2>2. Lịch theo mốc</h2>
+<table class="timeline">
+  <tr><th>Mốc</th><th>Việc của cả nhóm</th><th>Xong khi</th></tr>
+  <tr><td>Trước buổi</td><td>Mỗi người cài Python ≥3.10, FFmpeg, Docker + CVAT v2.75.0 trên máy mình, tạo PAT, clone fork, cấu hình git noreply</td><td><code>localhost:8080</code> mở được, đăng nhập được</td></tr>
+  <tr><td>0:00–0:15</td><td>Giải nén gói, <code>prepare</code>, <code>preflight --cvat on</code>, <code>create-tasks</code> (dry-run → <code>--apply</code>), thử E1–E4</td><td><code>0 FAIL</code> + <code>[PASS] CVAT auth</code>; mỗi người thấy đúng 2 task</td></tr>
+  <tr><td>0:15–1:15</td><td>Long/Phú/Hiếu gán c1/c2/c3 · Phúc gán c1-r2 · Trường thử pipeline trên <code>fixtures/public/</code>, soạn khung yaml</td><td>Đã Save trên CVAT</td></tr>
+  <tr><td>1:15–1:35</td><td>Mọi annotator export <code>exports/before</code>, làm sạch email/tên trong ZIP, gửi Trường · Trường gom 6 ZIP, normalize, check</td><td><code>reports/before/</code> đủ 3 clip, 12 ảnh, không còn NOTE "not in these exports"</td></tr>
+  <tr><td>1:35–2:15</td><td>Phú review flag → <code>review_log.csv</code> · Long/Phú/Hiếu sửa trên CVAT, export <code>exports/after</code> · Trường chạy lại check</td><td>≥3 dòng review đủ decision + evidence; có <code>reports/after/</code></td></tr>
+  <tr><td>2:15–2:35</td><td>Phúc gửi 2 ZIP <code>-r2</code> · Trường chạy <code>compare --intersect</code> · Long + Phúc phân xử · Trường chạy <code>qc</code>, điền phiếu</td><td>Có <code>agreement.json</code>, <code>qc_summary.json</code>, <code>qc_form.csv</code></td></tr>
+  <tr><td>2:35–3:00</td><td>Hiếu chốt report + README · Trường gom <code>submission/</code>, commit, push, tag, nộp LMS</td><td>Tag trên GitHub trỏ đúng commit; link đã nộp</td></tr>
+</table>
+
+<h2>3. Ai gửi gì cho ai</h2>
+<table>
+  <tr><th>Từ</th><th>Gửi</th><th>Cho</th><th>Lúc</th></tr>
+  <tr><td class="who" style="--c:var(--c-truong)">Trường</td><td>Gói <code>day21-g03-package.zip</code> + link fork</td><td>Cả nhóm</td><td>Đầu buổi</td></tr>
+  <tr><td class="who" style="--c:var(--c-long)">Long</td><td><code>day21-g03-state-g03-c1.zip</code>, <code>day21-g03-landmark-g03-c1.zip</code> (before, rồi after)</td><td>Trường</td><td>1:15 và sau khi sửa</td></tr>
+  <tr><td class="who" style="--c:var(--c-phu)">Phú</td><td>2 ZIP c2 (before/after) · <code>qc/review_log.csv</code></td><td>Trường</td><td>1:15 · 2:15</td></tr>
+  <tr><td class="who" style="--c:var(--c-hieu)">Hiếu</td><td>2 ZIP c3 (before/after) · <code>report.md</code>, <code>README.md</code></td><td>Trường</td><td>1:15 · 2:50</td></tr>
+  <tr><td class="who" style="--c:var(--c-phuc)">Phúc</td><td>2 ZIP <code>…-c1-r2</code> · ghi chú phân xử</td><td>Trường · Hiếu</td><td>Khi gán xong · 2:30</td></tr>
+  <tr><td class="who" style="--c:var(--c-truong)">Trường</td><td><code>reports/before/report.html</code>, <code>issues.csv</code></td><td>Phú (review) → chuyển flag cho Long/Hiếu</td><td>1:35</td></tr>
+  <tr><td class="who" style="--c:var(--c-truong)">Trường</td><td>Số liệu trước/sau, <code>agreement.json</code>, <code>qc_summary.json</code></td><td>Hiếu</td><td>2:35</td></tr>
+</table>
+<p class="note" style="margin-top:10px">Chỉ chuyển ZIP annotations-only (tắt "Save images") qua kênh riêng của nhóm. Không gửi ảnh, video, <code>.env</code>, token. Trước khi gửi, xoá email/tên thật trong <code>&lt;owner&gt;</code>/<code>&lt;assignee&gt;</code> của <code>annotations.xml</code>.</p>
+
+<h2>4. Checklist từng người</h2>
+<div class="tabs" id="tabs"></div>
+<div id="panels"></div>
+
+<h2>5. Luật gán nhãn cần nhớ</h2>
+<ul class="rules">
+  <li><b>Video:</b> đúng <b>một</b> rectangle track <code>face_state</code> từ frame đầu đến frame cuối; <code>role=driver</code>, <code>driver_id</code> đúng như README của gói.</li>
+  <li><b>Trái/phải theo ảnh</b>, không theo người trong ảnh.</li>
+  <li><b>Mắt:</b> open &lt;20 % mí che · half 20–&lt;80 % · closed ≥80 %. Một mắt closed + một mắt open/half → <code>eye=unknown</code> + <code>review_reason=asymmetric</code>.</li>
+  <li><b>Event:</b> <code>eyes_closed</code> ≥16 frame · <code>yawn</code> ≥30 · <code>phone</code> ≥30. Đặt <code>true</code> ở frame start, <code>false</code> ở <b>end+1</b>. Ngắn hơn ngưỡng → state vẫn đúng, event = false.</li>
+  <li>Không thấy bằng chứng → <code>unknown</code> (không phải false) + <code>review_reason</code> + bật <code>can_review</code>. Chạm biên clip mà ngắn → <code>partial_event</code>.</li>
+  <li><b>Landmark:</b> 1 box <code>face</code> (<code>face_uid=&lt;clip_id&gt;-drv</code>) + 7 cụm, <b>tất cả cùng một group</b>. 50 điểm ID 0–49 đúng thứ tự.</li>
+  <li>Không xoá điểm, không đặt (0,0): điểm khuất → <code>occluded</code> (còn ước lượng được) hoặc <code>outside</code> + <code>visibility_reason</code>. Mắt nhắm/môi khép: mi trên trùng mi dưới là hợp lệ.</li>
+  <li><b>Ảnh LaPa:</b> chỉ gán đúng mặt ghi trong <code>data/README_day21-g03.md</code>; không tra nhãn gốc; không đưa ảnh lên repo.</li>
+</ul>
+<table style="margin-top:8px">
+  <tr><th>Ảnh LaPa</th><th>Task</th><th>Tâm mặt (x, y)</th><th>Rộng mặt</th><th>Kiểu khó</th></tr>
+  <tr><td><code>g03-c1r_lapa_8604096936_0.jpg</code></td><td>landmark c1 (Long)</td><td>(740, 800)</td><td>≈460 px</td><td>quay nghiêng</td></tr>
+  <tr><td><code>g03-c2r_lapa_11895262983_1.jpg</code></td><td>landmark c2 (Phú)</td><td>(370, 442)</td><td>≈286 px</td><td>bị che</td></tr>
+  <tr><td><code>g03-c3r_lapa_6590115311_3.jpg</code></td><td>landmark c3 (Hiếu)</td><td>(296, 393)</td><td>≈247 px</td><td>há miệng / biểu cảm</td></tr>
+</table>
+<p style="font-size:14px">Clip: <b>c1</b> fatigue (mắt nhắm, ngáp) · <b>c2</b> distraction, ảnh xám mô phỏng (đầu, hướng nhìn, điện thoại) · <b>c3</b> occlusion (khẩu trang, kính, tay che). Mỗi clip 480 frame (0–479).</p>
+
+<h2>6. Quyết định QC</h2>
+<table>
+  <tr><th>Quyết định</th><th>Khi nào</th></tr>
+  <tr><td><b style="color:var(--ok)">Release</b></td><td>Mọi tầng ≤ 5 % và review đã xong</td></tr>
+  <tr><td><b style="color:var(--warn)">Rework một phần</b></td><td>Có tầng &gt; 5 % đến 10 %</td></tr>
+  <tr><td><b style="color:var(--bad)">Rework toàn lô</b></td><td>Có tầng &gt; 10 % hoặc lỗi hệ thống</td></tr>
+  <tr><td><b>Hold</b></td><td>Thiếu quyền / reference / guideline, hoặc còn lỗi nghiêm trọng chưa phân xử</td></tr>
+</table>
+<p style="font-size:14px;color:var(--muted)">Ba tầng tính riêng mẫu số: <code>A_state_frames</code>, <code>A_landmark_points</code>, <code>B_events</code>.</p>
+
+<footer>Tiến độ checklist được lưu trên trình duyệt của từng người (không đồng bộ giữa các máy). In ra được (Ctrl+P).</footer>
+</main>
+
+<script>
+const PEOPLE = [
+  {id:"truong", name:"Trường", color:"var(--c-truong)", steps:[
+    ["Đổi tên fork theo quy ước", "GitHub → Settings → Rename thành <code>K5-&lt;Lớp&gt;-Track2-DAY21-&lt;TenNhom&gt;-DMS</code>, rồi <code>git remote set-url origin &lt;URL mới&gt;</code>. Mời Long, Phú, Hiếu, Phúc làm collaborator."],
+    ["Gửi gói đề + tin nhắn giao việc", "Gửi <code>day21-g03-package.zip</code> và các tin nhắn trong <code>lead/GIAO_VIEC_g03.md</code> qua kênh riêng của nhóm."],
+    ["Cài venv trên máy mình", "Gói đề đã giải nén sẵn trong repo.<pre><code>py -3.11 -m venv .venv\n$env:Path = \"$((Resolve-Path '.venv\\Scripts').Path);$env:Path\"\npython -m pip install -r requirements.txt\npython -m dms_lab preflight --config config/lab.yaml --cvat off\npython lead/lead_tool.py kiem</code></pre>"],
+    ["Vòng before (≈1:15)", "Bỏ 6 ZIP của Long, Phú, Hiếu vào <code>inbox/before/</code>.<pre><code>python lead/lead_tool.py nhan --vong before\npython lead/lead_tool.py chay --vong before</code></pre>Gửi <code>reports/before/report.html</code> + <code>qc/review_log.csv</code> cho Phú."],
+    ["Vòng after (≈2:10)", "Bỏ 6 ZIP mới vào <code>inbox/after/</code> (bản gửi lại: thêm <code>--ghi-de</code>).<pre><code>python lead/lead_tool.py nhan --vong after\npython lead/lead_tool.py chay --vong after</code></pre>"],
+    ["Vòng overlap", "Bỏ 2 ZIP <code>-r2</code> của Phúc vào <code>inbox/overlap/</code> (cần có work/after trước).<pre><code>python lead/lead_tool.py nhan --vong overlap\npython lead/lead_tool.py chay --vong overlap</code></pre>Gửi <code>qc/agreement.json</code> cho Long + Phúc."],
+    ["QC nháp → sửa tay → quyết định", "Chép review_log.csv cuối của Phú vào <code>qc/</code>.<pre><code>python lead/lead_tool.py qc-nhap\n# đọc, sửa qc/qc_input_before.yaml + qc_input_after.yaml\npython lead/lead_tool.py qc</code></pre>Gửi <code>qc_summary.json</code> + số liệu cho Hiếu."],
+    ["Điền phiếu qc/qc_form.csv", "Cột <code>result</code> (pass/fail/n/a), <code>issue_id</code>, <code>evidence</code>, <code>reviewer</code>, <code>reviewed_at</code>. Ảnh thật (cNr) chỉ có A6–A8."],
+    ["Gom submission/", "<pre><code>python lead/lead_tool.py gom</code></pre>Sửa đến khi không còn <code>[LOI]</code>. README + report đã có khung sẵn, Hiếu điền và xoá các TODO."],
+    ["Commit, tag, nộp", "<pre><code>git add -- submission\ngit diff --cached --name-only\ngit commit -m \"Day 21 submission\"\ngit push\ngit tag day21-submission\ngit push origin day21-submission</code></pre>Kiểm tra tag trên GitHub, nộp link fork lên LMS trước 23:59."]
+  ]},
+  {id:"long", name:"Long", color:"var(--c-long)", steps:[
+    ["Cài CVAT + công cụ, clone fork", "CVAT v2.75.0 ở <code>localhost:8080</code>, tạo PAT có quyền ghi, dán vào <code>.env</code> (<code>CVAT_TOKEN</code>). Cấu hình git noreply."],
+    ["prepare + preflight", "<pre><code>python -m dms_lab prepare --manifest data/manifests/clips.csv --out data/prepared --seed 21\npython -m dms_lab preflight --config config/lab.yaml --cvat on</code></pre>Cần <code>0 FAIL</code> + <code>[PASS] CVAT auth</code>."],
+    ["Tạo task c1", "<pre><code>python -m dms_lab create-tasks --clips c1\npython -m dms_lab create-tasks --clips c1 --apply</code></pre>Phải có <code>day21-g03-state-g03-c1</code> và <code>day21-g03-landmark-g03-c1</code> (4 ảnh)."],
+    ["Thử E1–E4 (≈15 phút)", "Vẽ skeleton <code>moingoai</code> đúng ID, group 8 object, đặt outside/occluded + lý do, tạo keyframe event và kiểm start/end."],
+    ["Gán state video c1", "Một track từ frame đầu đến cuối; keyframe cho mắt/miệng/đầu/gaze; event true ở start, false ở end+1; ghi chú ca khó gửi Hiếu."],
+    ["Gán 4 ảnh landmark c1", "3 ảnh tổng hợp + ảnh LaPa quay nghiêng (điểm bên má khuất → occluded hoặc outside + lý do)."],
+    ["Export before, tự kiểm, gửi Trường", "<pre><code>python -m dms_lab export --out exports/before\npython -m dms_lab normalize --input exports/before --out work/before\npython -m dms_lab check --input work/before --out reports/before</code></pre>Xoá email/tên trong ZIP rồi gửi 2 ZIP cho Trường. <b>Không</b> cho Phúc xem bản của mình."],
+    ["Sửa flag của c1", "Nhận flag từ Phú, mở link trong <code>reports/before/report.html</code> trên máy mình, sửa, Save."],
+    ["Export after, gửi Trường", "<pre><code>python -m dms_lab export --out exports/after</code></pre>"],
+    ["Phân xử bất đồng c1 với Phúc", "Đọc <code>qc/agreement.json</code>, ngồi cùng Phúc thống nhất từng điểm lệch theo guideline, ghi lại cho Hiếu."]
+  ]},
+  {id:"phu", name:"Phú", color:"var(--c-phu)", steps:[
+    ["Cài CVAT + công cụ, clone fork", "CVAT v2.75.0, PAT trong <code>.env</code>, git noreply."],
+    ["prepare + preflight", "Cần <code>0 FAIL</code> + <code>[PASS] CVAT auth</code>."],
+    ["Tạo task c2", "<pre><code>python -m dms_lab create-tasks --clips c2\npython -m dms_lab create-tasks --clips c2 --apply</code></pre>"],
+    ["Thử E1–E4", "Như mục 5.1 STUDENT_LAB.md."],
+    ["Gán state video c2", "Chú ý ca bị che → <code>occluded</code>/<code>unknown</code> + <code>review_reason</code>, event = unknown khi không thấy bằng chứng."],
+    ["Gán 4 ảnh landmark c2", "Ảnh LaPa của c2 là ca bị che (kính râm, tay, tóc, micro): điểm sau vật che → outside + <code>visibility_reason</code>."],
+    ["Export before, gửi Trường", "<pre><code>python -m dms_lab export --out exports/before</code></pre>Tự <code>normalize</code> + <code>check</code> phần mình trước khi gửi."],
+    ["Review flag → review_log.csv", "<pre><code>New-Item -ItemType Directory -Force -Path 'qc' | Out-Null\nCopy-Item reports/before/issues.csv qc/review_log.csv</code></pre>Mỗi flag: <code>status</code> (confirmed / fixed / false_positive / unresolved), <code>decision</code>, <code>evidence_ref</code> (job/frame, điểm, lý do). Ít nhất 3 dòng đầy đủ. Review <b>trước</b> khi sửa nhãn."],
+    ["Chuyển flag cho chủ clip", "Theo cột <code>clip_id</code>: c1 → Long, c2 → mình, c3 → Hiếu. Đếm confirmed_errors theo tầng gửi Trường."],
+    ["Sửa flag c2, export after, gửi Trường", "<pre><code>python -m dms_lab export --out exports/after</code></pre>Cập nhật <code>status=fixed</code> trong review_log."]
+  ]},
+  {id:"hieu", name:"Hiếu", color:"var(--c-hieu)", steps:[
+    ["Cài CVAT + công cụ, clone fork", "CVAT v2.75.0, PAT trong <code>.env</code>, git noreply."],
+    ["prepare + preflight", "Cần <code>0 FAIL</code> + <code>[PASS] CVAT auth</code>."],
+    ["Tạo task c3", "<pre><code>python -m dms_lab create-tasks --clips c3\npython -m dms_lab create-tasks --clips c3 --apply</code></pre>"],
+    ["Thử E1–E4", "Như mục 5.1 STUDENT_LAB.md."],
+    ["Gán state video c3", "Chú ý yawn (≥30 frame, phải xem cả đoạn) và phân biệt talk / other_open."],
+    ["Gán 4 ảnh landmark c3", "Ảnh LaPa của c3 há miệng / biểu cảm mạnh: tách rõ môi trong (42–49) và môi ngoài (30–41)."],
+    ["Export before, gửi Trường", "<pre><code>python -m dms_lab export --out exports/before</code></pre>"],
+    ["Sửa flag c3, export after, gửi Trường", "<pre><code>python -m dms_lab export --out exports/after</code></pre>"],
+    ["Viết submission/report.md (1–2 trang)", "Ca khó (gom từ ghi chú của cả nhóm), số liệu trước/sau theo tầng, kết quả đồng thuận + cách phân xử (từ Long + Phúc), quyết định QC và lý do, hạn chế."],
+    ["Viết submission/README.md", "Các lệnh <code>python -m dms_lab</code> đã chạy; phiên bản <code>CVAT 2.75.0, dms_lab 1.1.0, guideline dms-lab-v1.1</code>; bảng <b>Thành viên | Đóng góp</b> đủ 5 người."]
+  ]},
+  {id:"phuc", name:"Phúc", color:"var(--c-phuc)", steps:[
+    ["Cài CVAT + công cụ, clone fork", "CVAT v2.75.0, PAT trong <code>.env</code>, git noreply."],
+    ["prepare + preflight", "Cần <code>0 FAIL</code> + <code>[PASS] CVAT auth</code>."],
+    ["Tạo task c1 bản độc lập", "<pre><code>python -m dms_lab create-tasks --clips c1 --replica 2\npython -m dms_lab create-tasks --clips c1 --replica 2 --apply</code></pre>Phải có 2 task đuôi <code>-r2</code> (video + 3 ảnh tổng hợp)."],
+    ["Thử E1–E4", "Như mục 5.1 STUDENT_LAB.md."],
+    ["Gán lại c1 hoàn toàn độc lập", "<b>Không xem</b> nhãn hay ghi chú của Long cho đến khi xong. Chỉ dựa vào guideline."],
+    ["Export overlap, gửi Trường", "<pre><code>python -m dms_lab export --replica 2 --out exports/overlap</code></pre>Xoá email/tên trong ZIP rồi gửi 2 ZIP <code>…-c1-r2</code>."],
+    ["Phân xử bất đồng c1 với Long", "Đọc <code>qc/agreement.json</code>; mỗi chỗ lệch quyết định bên nào đúng theo guideline (hoặc cả hai sai). Nếu bản của Long sai thì Long sửa trước khi chốt after."],
+    ["Ghi kết quả phân xử cho Hiếu", "Bảng ngắn: chỗ lệch, quyết định, lý do. Báo Trường để đặt <code>reference_ok: true</code>."]
+  ]}
+];
+
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)||"{}"); }catch(e){ return {}; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const KEY = "day21-phancong-v1";
+let state = store.get(KEY);
+
+const tabs = document.getElementById("tabs");
+const panels = document.getElementById("panels");
+
+PEOPLE.forEach((p, i) => {
+  const b = document.createElement("button");
+  b.textContent = p.name;
+  b.style.setProperty("--c", p.color);
+  b.onclick = () => show(p.id);
+  b.dataset.id = p.id;
+  tabs.appendChild(b);
+
+  const panel = document.createElement("div");
+  panel.className = "panel";
+  panel.dataset.id = p.id;
+  panel.style.setProperty("--c", p.color);
+  panel.innerHTML = `<div style="display:flex;justify-content:space-between;font-size:14px"><b>${p.name}</b><span class="count"></span></div><div class="progress"><div></div></div>`;
+  p.steps.forEach((s, j) => {
+    const key = p.id + "-" + j;
+    const div = document.createElement("div");
+    div.className = "step" + (state[key] ? " done" : "");
+    div.innerHTML = `<label><input type="checkbox" ${state[key] ? "checked" : ""}> ${j+1}. ${s[0]}</label><div class="detail">${s[1]}</div>`;
+    div.querySelector("input").onchange = (e) => {
+      state[key] = e.target.checked;
+      div.classList.toggle("done", e.target.checked);
+      store.set(KEY, state);
+      update(panel, p);
+    };
+    panel.appendChild(div);
+  });
+  panels.appendChild(panel);
+  update(panel, p);
+});
+
+function update(panel, p){
+  const n = p.steps.filter((_, j) => state[p.id + "-" + j]).length;
+  panel.querySelector(".count").textContent = `${n}/${p.steps.length} việc`;
+  panel.querySelector(".progress div").style.width = (100 * n / p.steps.length) + "%";
+}
+function show(id){
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("active", b.dataset.id === id));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.dataset.id === id));
+}
+show("truong");
+</script>
+</body>
+</html>
